@@ -91,6 +91,61 @@ Terraform でアプリをデプロイし、ログイン前の API 応答と、�
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
 "usage": {"inputTokens": 183, "outputTokens": 287, "totalTokens": 470, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
 2026-12-19T08:51:18.730000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 REPORT RequestId: 536e8576-483d-4c0e-9ded-29da890b921d    Duration: 2943.28 ms    Billed Duration: 2944 ms  Memory Size: 128 MB 　Max Memory Used: 91 MB
+- 公開範囲　
+URLは公開だが、AWSにアクセスできるのは自分のみ
+- 月額試算
+Amazon Nova Lite の料金（米国リージョン、オンデマンド）は、公式料金ページで 入力 $0.06／100万トークン、出力 $0.24／100万トークンです。 (Amazon Bedrock 料金)
+
+入力：20,000回 × 183トークン ＝ 3,660,000トークン → $0.2196
+出力：20,000回 × 287トークン ＝ 5,740,000トークン → $1.3776
+推論の月額：約 $1.60
+
+- STATE LIST
+data.archive_file.chat_lambda
+data.aws_caller_identity.current
+data.aws_cloudfront_cache_policy.caching_optimized
+data.aws_cloudfront_response_headers_policy.security_headers
+data.aws_iam_policy_document.chat_lambda_bedrock
+data.aws_iam_policy_document.lambda_assume_role
+data.aws_iam_policy_document.website_bucket
+data.aws_region.current
+aws_api_gateway_authorizer.cognito
+aws_api_gateway_deployment.chatbot
+aws_api_gateway_gateway_response.cors["DEFAULT_4XX"]
+aws_api_gateway_gateway_response.cors["DEFAULT_5XX"]
+aws_api_gateway_integration.chat_post
+aws_api_gateway_integration.options["chat"]
+aws_api_gateway_integration.options["root"]
+aws_api_gateway_integration_response.options["chat"]
+aws_api_gateway_integration_response.options["root"]
+aws_api_gateway_method.chat_post
+aws_api_gateway_method.options["chat"]
+aws_api_gateway_method.options["root"]
+aws_api_gateway_method_response.options["chat"]
+aws_api_gateway_method_response.options["root"]
+aws_api_gateway_resource.chat
+aws_api_gateway_rest_api.chatbot
+aws_api_gateway_stage.prod
+aws_cloudfront_distribution.website
+aws_cloudfront_origin_access_control.website
+aws_cloudwatch_log_group.chat_lambda
+aws_cognito_user.allowed[0]
+aws_cognito_user_pool.chatbot
+aws_cognito_user_pool_client.chatbot
+aws_iam_role.chat_lambda
+aws_iam_role_policy.chat_lambda_bedrock
+aws_iam_role_policy_attachment.chat_lambda_basic
+aws_lambda_function.chat
+aws_lambda_permission.api_gateway
+aws_s3_bucket.website
+aws_s3_bucket_cors_configuration.website
+aws_s3_bucket_policy.website
+aws_s3_bucket_public_access_block.website
+aws_s3_object.config_js
+aws_s3_object.frontend["assets/index-CcxwEGk7.css"]
+aws_s3_object.frontend["assets/index-Y9S7VBKr.js"]
+aws_s3_object.index_html
+
 - AI ツールを使った箇所と、自分で確かめた範囲：
 動作・公開範囲・構成・月額試算やログなどでAIツールをつかい確認、
 Terraform の apply した結果、未ログイン時の API 応答、Lambda ログを自分で確認した
