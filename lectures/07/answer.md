@@ -85,11 +85,16 @@ HTTP/2 401
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
+- どこまで進んだか：基礎
 - やったこと：
+Terraform でアプリをデプロイし、ログイン前の API 応答と、ログイン後の Bedrock による回答・Lambda ログを確認
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+"usage": {"inputTokens": 183, "outputTokens": 287, "totalTokens": 470, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-19T08:51:18.730000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 REPORT RequestId: 536e8576-483d-4c0e-9ded-29da890b921d    Duration: 2943.28 ms    Billed Duration: 2944 ms  Memory Size: 128 MB 　Max Memory Used: 91 MB
 - AI ツールを使った箇所と、自分で確かめた範囲：
-- 気づき・疑問：
+動作・公開範囲・構成・月額試算やログなどでAIツールをつかい確認、
+Terraform の apply した結果、未ログイン時の API 応答、Lambda ログを自分で確認した
+- 気づき・疑問：CI/CDでつかう項目や設定の仕方を具体的に知りたいと思った。どこにAI適用がふさわしいかも。
 
 ### 実装 の記録
 
