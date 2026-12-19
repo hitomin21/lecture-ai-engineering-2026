@@ -7,16 +7,75 @@
 - STEP 3 の plan の最後の行：
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
-```text
+```
+  # aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 
 ```
 
 - STEP 4 の apply の最後の行：
+website_bucket_name = "simplechat-web-9b11915e1c1be1279824c253c6"
 - STEP 4 の `cloudfront_distribution_id`：
+cloudfront_distribution_id = "E20ZV00WJ33W1P"
 - STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
-```text
+```
+2026-12-19T08:46:41.090000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 Using model: us.amazon.nova-lite-v1:0
+2026-12-19T08:46:42.088000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 Bedrock response: {"output": {"message": {"content": [{"text": "Hello! How can I assist you today? If you have any questions or need information on a particular topic, feel free to ask. Whether it's about science, technology, history, or something else, I'm here to help!"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 2, "outputTokens": 50, "totalTokens": 52, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-19T08:46:42.091000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 REPORT RequestId: af70abe1-b4a6-4c4a-988f-f4ea642f97ff    Duration: 2764.99 ms    Billed Duration: 3188 ms  Memory Size: 128 MB      Max Memory Used: 91 MB  Init Duration: 422.41 ms
+2026-12-19T08:47:12.517000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 Using model: us.amazon.nova-lite-v1:0
+2026-12-19T08:47:13.728000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 Bedrock response: {"output": {"message": {"content": [{"text": "ベッドロックとは、地質学で地表下の岩石層を指す言葉です。岩盤や岩質層のことを指すこともあります。具体的には、地表の土壌の下にある、比較的硬い岩層のことです。日本語では「岩盤」と訳されることもあります。\n\nもし、あなたがゲームや他の文脈での「Bedrock」について知りたい場合は、その情報も提供できます。例えば、MinecraftのBedrock Editionは、ゲームのバージョンの一つです。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 66, "outputTokens": 109, "totalTokens": 175, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-19T08:47:13.730000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 REPORT RequestId: 06d8faa5-e5e0-4b94-9b21-b88d47733e3f    Duration: 1212.68 ms    Billed Duration: 1213 ms  Memory Size: 128 MB      Max Memory Used: 91 MB
+2026-12-19T08:51:15.788000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 Using model: us.amazon.nova-lite-v1:0
+2026-12-19T08:51:18.714000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 Bedrock response: {"output": {"message": {"content": [{"text": "Amazon Bedrockは、Amazon Web Services（AWS）が提供する、人工知能（AI）と機械学習（ML）モデルを構築、テスト、デプロイするためのプラットフォームです。Amazon Bedrockは、開発者がカスタムAIモデルを簡単に開発し、データセットを活用して特定の課題に対応できるようにするツールを提供します。\n\nこのサービスは、機械学習モデルの開発における様々なステップを支援します。例えば、データの準備、モデルのトレーニング、モデルの評価、そしてモデルのデプロイメントなどが含まれます。開発者は、高度なAIモデルを迅速かつ効率的に構築し、既存のアプリケーションやサービスに統合することができます。\n\nAmazon Bedrockは、様々なAIタスクに対応しており、自然言語処理、画像認識、音声認識などの分野で活用が期待されています。また、このプラットフォームは、既存のAWSサービスと統合されているため、開発者は既存のインフラストラクチャーを活用して、よりスムーズにAIソリューションを展開することができます。\n\nこのサービスは、AIの開発において高い柔軟性とスケーラビリティを提供し、企業や開発者がより高度なAIアプリケーションを構築し、市場に提供することを可能にします。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 183, "outputTokens": 287, "totalTokens": 470, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-19T08:51:18.730000+00:00 2026/12/19/[$LATEST]081c60cf0baf4138abf6ef9ca24bfb54 REPORT RequestId: 536e8576-483d-4c0e-9ded-29da890b921d    Duration: 2943.28 ms    Billed Duration: 2944 ms  Memory Size: 128 MB      Max Memory Used: 91 MB
 
 ```
 
